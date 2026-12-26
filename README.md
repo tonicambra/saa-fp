@@ -4,7 +4,7 @@ Material interactivo de la asignatura **Sistemas de Aprendizaje Automático (SAA
 
 ## Contenidos — Unidades
 
-- [U3 :: Análisis exploratorio de datos](saa_u3.html)
+- [U2 :: Análisis exploratorio de datos](saa_u2.html)
 - [U3-4 :: Aprendizaje automático clásico (supervisado)](saa_u3-4.html)
 
 ## Materiales
