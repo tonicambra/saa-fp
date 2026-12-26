@@ -25,12 +25,19 @@
   .hero {
     position: relative;
     background:
-      radial-gradient(ellipse 60% 60px at 50% 100%, #f2f7f9 98%, rgba(242, 247, 249, 0) 100%),
       linear-gradient(160deg, rgba(8, 33, 45, .85) 0%, rgba(22, 78, 99, .7) 45%, rgba(8, 145, 178, .55) 100%),
       url("exterior_instituto.jpeg") center 35% / cover no-repeat;
     color: #fff;
     padding: 3.5rem 1.5rem 5.5rem;
     text-align: center;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 60px;
+    background: #f2f7f9;
+    clip-path: ellipse(60% 100% at 50% 100%);
   }
   .logo {
     width: 108px;
@@ -68,23 +75,13 @@
   }
   .author svg { flex-shrink: 0; }
 
-  /* ---------- BANDA ORANGE ---------- */
-  .tool-banner {
-    display: flex;
-    justify-content: center;
-    margin: .2rem 0 0;
-  }
-  .tool-banner img {
-    width: min(660px, 100%);
-    height: auto;
-    mix-blend-mode: multiply;
-  }
-
   /* ---------- UNIDADES ---------- */
   .wrap {
     max-width: 860px;
     margin: -1.5rem auto 0;
     padding: 0 1.25rem 3rem;
+    position: relative;
+    z-index: 1;
   }
   .section-title {
     text-align: center;
@@ -166,10 +163,6 @@
   </header>
 
   <main class="wrap">
-
-    <figure class="tool-banner">
-      <img src="orange-example-tall.png" alt="Flujo de trabajo en Orange Data Mining: lienzo con los widgets File, Logistic Regression, Test and Score, Matriz de confusión y Scatter Plot sobre el conjunto Iris">
-    </figure>
 
     <h2 class="section-title">Unidades</h2>
     <div class="units">
