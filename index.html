@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistemas de Aprendizaje Automático (SAA) · Toni Cambra · CIPFP Mislata</title>
+<style>
+  :root {
+    --accent: #0e7490;
+    --accent-dark: #164e63;
+    --cyan: #0891b2;
+    --ink: #1f2937;
+    --muted: #6b7280;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    color: var(--ink);
+    background: #f2f7f9;
+    min-height: 100vh;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    background:
+      linear-gradient(160deg, rgba(8, 33, 45, .85) 0%, rgba(22, 78, 99, .7) 45%, rgba(8, 145, 178, .55) 100%),
+      url("exterior_instituto.jpeg") center 35% / cover no-repeat;
+    color: #fff;
+    padding: 3.5rem 1.5rem 5.5rem;
+    text-align: center;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 60px;
+    background: #f2f7f9;
+    clip-path: ellipse(60% 100% at 50% 100%);
+  }
+  .logo {
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    background: #fff;
+    padding: 8px;
+    box-shadow: 0 8px 28px rgba(0,0,0,.35);
+    margin-bottom: 1.4rem;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-shadow: 0 2px 12px rgba(0,0,0,.45);
+  }
+  .hero .tagline {
+    margin-top: .6rem;
+    font-size: 1.05rem;
+    color: #cffafe;
+    font-weight: 500;
+  }
+  .author {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    margin-top: 1.5rem;
+    padding: .55rem 1.3rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.35);
+    backdrop-filter: blur(4px);
+    font-weight: 600;
+    font-size: .98rem;
+  }
+  .author svg { flex-shrink: 0; }
+
+  /* ---------- UNIDADES ---------- */
+  .wrap {
+    max-width: 860px;
+    margin: -1.5rem auto 0;
+    padding: 0 1.25rem 3rem;
+    position: relative;
+    z-index: 1;
+  }
+  .section-title {
+    text-align: center;
+    color: var(--accent-dark);
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 1.8rem 0 1.2rem;
+  }
+  .units {
+    display: grid;
+    gap: 1rem;
+  }
+  a.unit {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    text-decoration: none;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 1rem;
+    padding: 1.25rem 1.4rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,.05);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  a.unit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 26px rgba(14,116,144,.16);
+    border-color: #67e8f9;
+  }
+  .badge {
+    flex-shrink: 0;
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: .9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: #fff;
+  }
+  .bu3 { background: linear-gradient(135deg, #22d3ee, #0e7490); }
+  .bu34 { background: linear-gradient(135deg, #38bdf8, #1e40af); }
+  .unit-title { font-weight: 700; font-size: 1.08rem; color: var(--ink); }
+  .unit-desc { color: var(--muted); font-size: .9rem; margin-top: .15rem; }
+  .arrow {
+    margin-left: auto;
+    color: #d1d5db;
+    font-size: 1.3rem;
+    transition: transform .18s ease, color .18s ease;
+  }
+  a.unit:hover .arrow { transform: translateX(4px); color: var(--accent); }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: .82rem;
+    padding: 0 1rem 2.2rem;
+  }
+  footer strong { color: var(--accent-dark); }
+
+  @media (max-width: 480px) {
+    .hero { padding-top: 2.5rem; }
+    a.unit { padding: 1rem; gap: .9rem; }
+    .badge { width: 2.9rem; height: 2.9rem; font-size: .95rem; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <img class="logo" src="logo_cipfpmislata.jpeg" alt="Logo del CIPFP Mislata">
+    <h1>Sistemas de<br>Aprendizaje Automático</h1>
+    <p class="tagline">Material de la asignatura &mdash; SAA</p>
+    <span class="author">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Toni Cambra
+    </span>
+  </header>
+
+  <main class="wrap">
+
+    <h2 class="section-title">Unidades</h2>
+    <div class="units">
+
+      <a class="unit" href="saa_u3.html">
+        <span class="badge bu3">U3</span>
+        <span>
+          <span class="unit-title">Análisis exploratorio de datos</span><br>
+          <span class="unit-desc">EDA con Orange Data Mining: variables, limpieza, análisis bivariado y proyecto final</span>
+        </span>
+        <span class="arrow">&rarr;</span>
+      </a>
+
+      <a class="unit" href="saa_u3-4.html">
+        <span class="badge bu34">U3-4</span>
+        <span>
+          <span class="unit-title">Aprendizaje automático clásico (supervisado)</span><br>
+          <span class="unit-desc">Regresión, evaluación y selección de modelos, ingeniería de características y proyectos integradores</span>
+        </span>
+        <span class="arrow">&rarr;</span>
+      </a>
+
+    </div>
+
+  </main>
+
+  <footer>
+    <strong>CIPFP Mislata</strong> &middot; Sistemas de Aprendizaje Automático (SAA) &middot; Toni Cambra
+  </footer>
+
+</body>
+</html>
